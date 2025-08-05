@@ -2,9 +2,7 @@
 
 namespace Database\Seeders;
 
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
@@ -13,17 +11,22 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
-
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
-        DB::table('usuarios')->insert([
-            'name' => 'Admin',
-            'email' => 'admin@ejemplo.com',
-            'password' => bcrypt('password'),
-            'tipo_id' => 1,
+        $this->call([
+            TipoSeeder::class,
+            UsuarioSeeder::class,
+            RolSeeder::class,
+            PermisoSeeder::class,
+            RolesPermisosSeeder::class,
+            UsuarioRolPermisoSeeder::class,
+            AlmacenSeeder::class,
+            CategoriaSeeder::class,
+            ProductoSeeder::class,
+            ProductoAlmacenSeeder::class,
+            ClienteSeeder::class,
+            MascotaSeeder::class,
+            ServicioSeeder::class,
+            // Agrega aquí los siguientes seeders en el orden correcto cuando los tengas
         ]);
     }
 }
+

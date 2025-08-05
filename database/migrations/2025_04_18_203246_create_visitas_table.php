@@ -6,22 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('inventarios', function (Blueprint $table) {
+        Schema::create('visitas', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->text('pagina')->nullable();
+            $table->bigInteger('conteo')->default(0);
+            $table->timestamp('fecha')->nullable();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('inventarios');
+        Schema::dropIfExists('visitas');
     }
 };

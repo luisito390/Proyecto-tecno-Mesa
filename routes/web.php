@@ -1,5 +1,5 @@
 <?php
-
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AjusteInventarioController;
 use App\Http\Controllers\AlmacenController;
 use App\Http\Controllers\AuthController;
@@ -36,6 +36,11 @@ Route::controller(AuthController::class)->group(function () {
 // Protected Routes
 Route::middleware(['auth'])->group(function () {
     // Dashboard
+
+    Route::get('/verificar-auth', function () {
+        return dd(auth()->check());
+    });
+
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // User Management Routes

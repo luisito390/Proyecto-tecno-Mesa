@@ -259,7 +259,7 @@
 
         async loadMascotaData(id) {
             try {
-                const response = await fetch(`/clientes/${id}`);
+                const response = await fetch(`{{ url('clientes') }}/${id}`);
                 const data = await response.json();
 
                 if (!response.ok) throw new Error(data.message || 'Error al cargar datos');
@@ -308,11 +308,11 @@
                 // Get the current ID from the hidden input
                 const servicioId = document.getElementById('cliente_id').value;
 
-                let url = '/clientes';
+                let url = '{{ url('clientes') }}';
                 let method = 'POST';
 
                 if (servicioId) {
-                    url = `/clientes/${servicioId}`;
+                    url = `{{ url('clientes') }}/${servicioId}`;
                     formData.append('_method', 'PUT');
                 }
 

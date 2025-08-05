@@ -294,7 +294,7 @@
 
         async loadMascotaData(id) {
             try {
-                const response = await fetch(`/productos/${id}`);
+                const response = await fetch(`{{ url('productos') }}/${id}`);    //esto se cambio
                 const data = await response.json();
 
                 if (!response.ok) throw new Error(data.message || 'Error al cargar datos');
@@ -340,7 +340,7 @@
         // Get the current ID from the hidden input
         const mascotaId = document.getElementById('producto_id').value;
 
-        let url = '/productos';
+        let url = `/productos/${mascotaId}`;        //cambie esto
         let method = 'POST';
 
         if (mascotaId) {

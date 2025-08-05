@@ -230,7 +230,7 @@
 
         async loadMascotaData(id) {
             try {
-                const response = await fetch(`/usuarios/${id}`);
+                const response = await fetch(`{{ url('usuarios') }}/${id}`);
                 const data = await response.json();
 
                 if (!response.ok) throw new Error(data.message || 'Error al cargar datos');
@@ -245,6 +245,8 @@
                 this.closeModal();
             }
         },
+
+        
 
         fillFormData(data) {
             document.getElementById('usuario_id').value = data.id;
@@ -275,16 +277,17 @@
                 // Get the current ID from the hidden input
                 const servicioId = document.getElementById('usuario_id').value;
 
-                let url = '/usuarios';
-                let method = 'POST';
+                let url = '{{ url('usuarios') }}';  //esto se cambio ()cambiar en el servidor
+                let method = 'POST';     //let method = 'POST';
+                //const formData = new FormData(this.form);
 
                 if (servicioId) {
-                    url = `/usuarios/${servicioId}`;
+                    url = `{{ url('usuarios') }}/${servicioId}`;     //esto se cambio ()cambiar en el servidor
                     formData.append('_method', 'PUT');
                 }
 
                 const response = await fetch(url, {
-                    method: method,
+                    method: 'POST',   //method: method,
                     body: formData,
                     headers: {
                         'X-CSRF-TOKEN': token,
@@ -369,7 +372,7 @@
 
                 if (!result.isConfirmed) return;
 
-                const response = await fetch(`/usuarios/${id}`, {
+                const response = await fetch(`{{ url('usuarios') }}/${id}`, {
                     method: 'DELETE',
                     headers: {
                         'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,

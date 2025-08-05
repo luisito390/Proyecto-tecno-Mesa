@@ -200,6 +200,8 @@
 
 {{-- <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> --}}
 
+
+
 <script>
 
     const ordenServicioController = {
@@ -246,9 +248,10 @@
         generarPago: function() {
             const metodoPago = document.getElementById('metodoPagoSelect').value;
             const total = document.getElementById('totalPrecio').innerText.replace('$', '');
-            const email = "usuario@example.com"; // Aquí debes pasar el email del usuario
+            const email = "admin@gmail.com"; // Aquí debes pasar el email del usuario
 
             fetch("{{ route('pagos.generarCobro') }}", {
+            //fetch(generarCobroURL, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
